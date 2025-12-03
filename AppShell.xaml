@@ -1,0 +1,27 @@
+<Shell
+    x:Class="Laboratory_7_.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:main="clr-namespace:Laboratory_7_"
+    xmlns:pizzas="clr-namespace:Laboratory_7_.Views.Pizzas"
+    xmlns:customers="clr-namespace:Laboratory_7_.Views.Customers"
+    xmlns:orders="clr-namespace:Laboratory_7_.Views.Orders"
+    Title="Laboratory_7_">
+
+    <ShellContent Title="Home"
+                  ContentTemplate="{DataTemplate main:MainPage}"
+                  Route="MainPage" />
+
+    <ShellContent Title="Pizzas"
+                  ContentTemplate="{DataTemplate pizzas:PizzasPage}"
+                  Route="pizzas" />
+
+    <ShellContent Title="Customers"
+                  ContentTemplate="{DataTemplate customers:CustomersPage}"
+                  Route="customers" />
+
+    <ShellContent Title="Orders"
+                  ContentTemplate="{DataTemplate orders:OrdersPage}"
+                  Route="orders" />
+
+</Shell>

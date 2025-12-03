@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Laboratory_7_.Views.Customers.EditCustomerPage"
+             Title="Редагування клієнта">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Редагування клієнта" FontSize="26" TextColor="DarkOrange" HorizontalOptions="Center" />
+
+            <Label Text="ID клієнта" />
+            <Entry Text="{Binding Customer.CustomerId}" IsEnabled="False" />
+
+            <Label Text="Прізвище" />
+            <Entry Text="{Binding Customer.Surname}" />
+
+            <Label Text="Ім’я" />
+            <Entry Text="{Binding Customer.Name}" />
+
+            <Label Text="По-батькові" />
+            <Entry Text="{Binding Customer.Patronymic}" />
+
+            <Label Text="Телефон" />
+            <Entry Text="{Binding Customer.Phone}" Keyboard="Telephone" />
+
+            <Label Text="Адреса" />
+            <Editor Text="{Binding Customer.Address}" HeightRequest="80" />
+
+            <Button Text="✏️ Оновити дані" BackgroundColor="DarkOrange" TextColor="White" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

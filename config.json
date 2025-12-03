@@ -1,0 +1,16 @@
+﻿{
+  "ConnectionStrings": {
+    "PizzeriaDb": "Server=localhost;Port=3306;Database=pizzeria;User=root;Password=Password;SslMode=none;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "AppSettings": {
+    "ApiBaseUrl": "https://localhost:5001",
+    "DefaultPageSize": 20
+  }
+}

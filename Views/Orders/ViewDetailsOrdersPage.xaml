@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Laboratory_7_.Views.Orders.ViewDetailsOrdersPage"
+             Title="Деталі замовлення">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="{Binding Header}" FontSize="24" HorizontalOptions="Center" TextColor="DarkBlue" />
+            <Label Text="Немає позицій у замовленні" HorizontalOptions="Center" IsVisible="{Binding IsEmpty}" />
+
+            <CollectionView ItemsSource="{Binding OrderItems}" IsVisible="{Binding HasItems}">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="2*,*,*,*,*" Padding="5" BackgroundColor="LightGray">
+                        <Label Grid.Column="0" Text="Назва піци" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="Кількість" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="Ціна" FontAttributes="Bold"/>
+                        <Label Grid.Column="3" Text="Знижка" FontAttributes="Bold"/>
+                        <Label Grid.Column="4" Text="Підсумок" FontAttributes="Bold"/>
+                    </Grid>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="2*,*,*,*,*" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding Pizza.Name}" />
+                            <Label Grid.Column="1" Text="{Binding Quantity}" />
+                            <Label Grid.Column="2" Text="{Binding Price, StringFormat='{}{0:C}'}" />
+                            <Label Grid.Column="3" Text="{Binding Discount, StringFormat='{}{0}%'}" />
+                            <Label Grid.Column="4" Text="{Binding Subtotal, StringFormat='{}{0:C}'}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="{Binding Total, StringFormat='Загальна сума: {0:C}'}" FontAttributes="Bold" HorizontalOptions="End" IsVisible="{Binding HasItems}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

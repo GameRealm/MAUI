@@ -1,0 +1,21 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Laboratory_7_.Views.Pizzas.EditPizzaPage">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Редагування піци" FontSize="24" HorizontalOptions="Center" />
+
+        <Label Text="Назва" />
+        <Entry Text="{Binding Pizza.Name}" />
+
+        <Label Text="Опис" />
+        <Editor Text="{Binding Pizza.Description}" HeightRequest="100"/>
+
+        <Label Text="Ціна" />
+        <Entry Text="{Binding Pizza.Price}" Keyboard="Numeric"/>
+
+        <Button Text="💾 Зберегти" Command="{Binding SaveCommand}" />
+
+    </VerticalStackLayout>
+</ContentPage>

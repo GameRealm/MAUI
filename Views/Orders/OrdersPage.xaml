@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Laboratory_7_.Views.Orders.OrdersPage"
+             Title="📦 Список замовлень">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="📦 Список замовлень"
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+
+            <Button Text="➕ Створити замовлення"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    Clicked="OnCreateOrderClicked" />
+
+            <CollectionView ItemsSource="{Binding Orders}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5" ColumnDefinitions="2*,2*,*,Auto" RowDefinitions="Auto">
+
+                            <Label Grid.Column="0" Text="{Binding OrderDate, StringFormat='{0:dd.MM.yyyy HH:mm}'}" />
+                            <Label Grid.Column="1" Text="{Binding Customer.Surname}" />
+                            <Label Grid.Column="2" Text="{Binding OrderItems.Count}" />
+
+                            <HorizontalStackLayout Grid.Column="3" Spacing="5">
+                                <Button Text="🍕"
+                                        BackgroundColor="LightBlue"
+                                        Clicked="OnViewOrderClicked"
+                                        CommandParameter="{Binding OrderId}" />
+                                <Button Text="✏️"
+                                        BackgroundColor="Orange"
+                                        Clicked="OnEditOrderClicked"
+                                        CommandParameter="{Binding OrderId}" />
+                                <Button Text="🗑️"
+                                        BackgroundColor="Red"
+                                        TextColor="White"
+                                        Clicked="OnDeleteOrderClicked"
+                                        CommandParameter="{Binding OrderId}" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

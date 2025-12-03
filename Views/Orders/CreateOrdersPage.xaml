@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Laboratory_7_.Views.Orders.CreateOrdersPage"
+             Title="Створення замовлення">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Створення замовлення" FontSize="24" HorizontalOptions="Center" TextColor="DarkBlue" />
+
+            <Label Text="Клієнт" />
+            <Picker ItemsSource="{Binding Customers}" ItemDisplayBinding="{Binding Surname}" SelectedItem="{Binding SelectedCustomer}" />
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" WidthRequest="{OnPlatform Android=400, iOS=400, WinUI=600}">
+
+                <Picker ItemsSource="{Binding Pizzas}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedPizza}" WidthRequest="150" />
+
+                <Entry Text="{Binding Quantity}"  Placeholder="К-сть" Keyboard="Numeric" WidthRequest="80" />
+
+                <Entry Text="{Binding Price}"  Placeholder="Ціна" Keyboard="Numeric" WidthRequest="100" />
+
+                <Entry Text="{Binding Discount}"  Placeholder="Знижка (%)"  Keyboard="Numeric" WidthRequest="100" />
+
+                <Button Text="➕" BackgroundColor="LightGreen" Command="{Binding AddItemCommand}" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding OrderItems}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="2*,*,*,*,Auto" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding Pizza.Name}" />
+                            <Label Grid.Column="1" Text="{Binding Quantity}" />
+                            <Label Text="{Binding Price, StringFormat='{0:C}'}" WidthRequest="100" VerticalTextAlignment="Center" />
+                            <Label Grid.Column="3" Text="{Binding Discount, StringFormat='{}{0}%'}" />
+                            <Label Grid.Column="4" Text="{Binding Subtotal, StringFormat='{}{0:C}'}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="💾 Зберегти замовлення" BackgroundColor="Orange" TextColor="White" Command="{Binding SaveCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

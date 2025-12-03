@@ -1,0 +1,40 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Laboratory_7_.Views.Customers.CustomersPage"
+             Title="Список клієнтів">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Список клієнтів" FontSize="24" HorizontalOptions="Center" />
+
+            <Button Text="➕ Додати клієнта" BackgroundColor="Green" TextColor="White" Clicked="OnCreateCustomerClicked" />
+
+            <Label Text="Немає клієнтів"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding IsEmpty}" />
+
+            <CollectionView ItemsSource="{Binding Customers}"
+                            HeightRequest="600">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5" ColumnDefinitions="*,*,*,*,*,Auto" RowDefinitions="Auto">
+                            <Label Grid.Column="0" Text="{Binding Surname}" />
+                            <Label Grid.Column="1" Text="{Binding Name}" />
+                            <Label Grid.Column="2" Text="{Binding Patronymic}" />
+                            <Label Grid.Column="3" Text="{Binding Phone}" />
+                            <Label Grid.Column="4" Text="{Binding Address}" />
+
+                            <HorizontalStackLayout Grid.Column="5" Spacing="5">
+                                <Button Text="✏️" BackgroundColor="Orange" Clicked="OnEditCustomerClicked" CommandParameter="{Binding CustomerId}" />
+                                <Button Text="🗑️" BackgroundColor="Red" TextColor="White"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                        CommandParameter="{Binding CustomerId}" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
